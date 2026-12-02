@@ -665,3 +665,20 @@ verificar catálogo y usuario en contenedor activo, health HTTPS
 y comparar casos de regresión sin visitar las URLs. No modificar
 ni eliminar el volumen SQLite. Pendiente respaldo externo,
 continuidad TLS y cierre de versión.
+
+### Comparación preliminar tras ampliación (02-12-2026)
+
+El desarrollador comunicó 33/100 para cada uno de seis casos
+ficticios anteriores: SoloTodo, Mercado Libre, Steam, BancoEstado,
+INACAP y ChileAtiende. Línea base: 7, 0, 7, 30, 7, 0 respectivamente.
+Media reportada 8,5 -> 33; casos que alcanzan 25 puntos 1/6 -> 6/6.
+Resultado provisional: no se adjuntaron entradas exactas, indicadores
+ni comprobación posterior del contenedor activo. Los seis puntajes
+idénticos no concuerdan con los pesos del código revisado (30 por
+imitación, 20 por mención y 7 por término sensible en ruta). Para las
+seis entradas exactas de la prueba anterior se esperan, por lectura
+del código, cinco resultados de 37 y uno de 27; no son resultados
+ejecutados. Verificar versión, entradas e indicadores del motor y API
+antes de cerrar la comparación. No alterar pesos para ajustar la
+muestra. No interpretar casos artificiales de regresión como
+sensibilidad de detección de phishing real.
