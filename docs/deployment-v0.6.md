@@ -164,3 +164,54 @@ servicio web público ni a una auditoría de seguridad. Fase 6E: revisar
 restricciones de AWS Academy, reglas efectivas de entrada e IMDSv2,
 plan de TLS, protección contra abuso, dependencias e imágenes antes de
 exposición pública. No publicar el puerto 8080 directamente.
+
+## Fase 6E — TLS por IP (AWS Academy)
+
+El desarrollador confirma reglas de entrada iniciales y emisión exitosa
+por Certbot 5.10.0, perfil shortlived, IP pública, 02-12-2026.
+Vencimiento informado: 08-12-2026. No registrar IP, correo, claves ni
+contenido de certificados en Git. La IP puede cambiar al reiniciar EC2.
+
+El overlay compose.https.yaml sustituye la publicación 8080 por 443,
+activa COOKIE_SECURE y fija ALLOWED_ORIGINS al origen HTTPS de la IP.
+Los certificados se montan solo en Nginx, en modo lectura, usando live
+y archive del linaje cyberlens-ip para conservar enlaces y renovaciones.
+No se publica el puerto 80 de la aplicación. Certbot standalone podrá
+utilizarlo temporalmente para renovación. TLS 1.2/1.3, cabeceras,
+5 solicitudes/s por IP en API/health con burst 10, límite de 20
+conexiones concurrentes por IP y cuerpo de 16 KiB. Estos límites son
+iniciales, no resultados de pruebas de carga ni protección DDoS completa.
+
+Desde EC2, con 80 y 443 cerrados en el grupo de seguridad:
+
+    git pull --ff-only
+    export CYBERLENS_PUBLIC_HOST=IP_CERTIFICADA
+    dc_tls() { sudo env CYBERLENS_PUBLIC_HOST="$CYBERLENS_PUBLIC_HOST" docker compose -f compose.yaml -f compose.https.yaml "$@"; }
+    dc_tls config -q
+    dc_tls run --rm --no-deps nginx nginx -t
+    dc_tls up -d --wait
+    dc_tls ps
+    dc_tls exec nginx nginx -t
+    curl --fail --resolve "$CYBERLENS_PUBLIC_HOST:443:127.0.0.1" "https://$CYBERLENS_PUBLIC_HOST/health"
+
+No usar curl -k. Si falla, mantener 443 cerrado y revisar logs.
+El túnel anterior a 8080 deja de responder en modo TLS.
+Rollback: con 443 cerrado, ejecutar sudo docker compose up -d --wait
+sin overlay, nunca down -v. El volumen SQLite se conserva.
+
+Si la prueba es correcta, autorizar 443 solo desde la IP del
+desarrollador y verificar navegador, POST, historial, cookie Secure,
+cabeceras y rate limiting antes de considerar exposición pública.
+
+Renovación: abrir 80 temporalmente, comprobar IP vigente y ejecutar
+Certbot renew --cert-name cyberlens-ip usando los mismos montajes,
+y recargar Nginx (dc_tls exec nginx nginx -s reload) si se renovó.
+Cerrar 80 tras validar. No hay renovación automática configurada.
+Si cambia la IP, emitir un certificado para la nueva y ajustar el
+origen HTTPS antes de usarla. No exponer una clave privada en Git.
+Revisar https://letsencrypt.org/2026/03/11/shorter-certs-certbot y
+https://docs.docker.com/reference/compose-file/merge/ .
+
+Estado: emisión confirmada por el desarrollador; overlay y configuración
+creados, ejecución y validación TLS pendientes. Aún no autorizado el
+acceso abierto a Internet ni verificada la seguridad integral.
