@@ -647,3 +647,21 @@ del volumen SQLite ni ejecutar la aplicación como root.
 Pendiente reconstrucción, smoke test aislado, nuevo escaneo,
 despliegue healthy, verificación HTTPS y comparación de puntajes.
 Si falla, recuperar imagen pre-catalog y conservar volumen.
+
+### Permisos corregidos; verificar imagen activa (02-12-2026)
+
+EC2 actualizada a 86825f3. Build 15/15 correcto (1,5 s);
+normalización de permisos e import bajo USER no privilegiado
+correctos. Import aislado sin red: versión de catálogo 2026-12-02.1,
+54 marcas. Imagen exportada backend-catalog-fixed.tar; Trivy 0.76.2
+reportó 53 HIGH Debian, 0 CRITICAL y 0 HIGH/CRITICAL Python.
+Primer despliegue healthy en 5,9 s; nginx -t y reload correctos;
+frontend healthy y health HTTPS status ok (versión API 0.5.0).
+Al final del registro se ejecutó la secuencia de recuperación
+pre-catalog y recreación del backend; healthy en 6,4 s.
+Por ello no se acredita que el catálogo ampliado siga activo.
+Restaurar la imagen corregida ya escaneada desde el tar local,
+verificar catálogo y usuario en contenedor activo, health HTTPS
+y comparar casos de regresión sin visitar las URLs. No modificar
+ni eliminar el volumen SQLite. Pendiente respaldo externo,
+continuidad TLS y cierre de versión.
