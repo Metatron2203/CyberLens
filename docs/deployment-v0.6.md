@@ -620,3 +620,30 @@ todos los dominios de referencia. Pendiente build, escaneo y prueba
 del backend actualizado en EC2, comparación con entradas exactas,
 casos nuevos y revisión de falsos positivos. No recalibrar pesos
 con los casos de regresión. Mantener acceso restringido.
+
+### Construcción de catálogo y corrección de permisos (02-12-2026)
+
+El desarrollador reprodujo los seis puntajes base en el backend
+anterior y el caso A: 7 puntos, redirección anidada y externa
+informativas. Corrección de la observación anterior: la entrada A
+contiene cuatro secuencias porcentuales, no cinco; el peso de
+codificación no se activa. Los resultados de esa línea base coinciden.
+
+EC2 actualizada a cd03843, imagen previa etiquetada pre-catalog,
+build correcto (13/13, 0,7 s, dependencias en caché).
+Trivy 0.76.2 sobre backend-catalog.tar: 53 HIGH Debian, 0 CRITICAL,
+0 HIGH/CRITICAL en paquetes Python escaneados; mismo total que la
+auditoría anterior, sin versiones corregidas indicadas en esa tabla.
+No equivale a ausencia de vulnerabilidades.
+El nuevo contenedor quedó unhealthy y el import de brand_catalog.py
+falló por PermissionError (Errno 13). nginx -t y recarga correctos
+no prueban que el backend esté disponible.
+
+Corrección ee7c98b: normalizar permisos de directorios a 0755 y
+archivos a 0644 bajo /app/app durante build, conservar propiedad
+root y USER 10001:10001; agregar import y análisis mínimo como
+usuario runtime durante la construcción. No modificar permisos
+del volumen SQLite ni ejecutar la aplicación como root.
+Pendiente reconstrucción, smoke test aislado, nuevo escaneo,
+despliegue healthy, verificación HTTPS y comparación de puntajes.
+Si falla, recuperar imagen pre-catalog y conservar volumen.
