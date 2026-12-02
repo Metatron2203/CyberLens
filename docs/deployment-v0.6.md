@@ -419,3 +419,17 @@ La versión técnica sigue disponible en /health y documentación.
 Estos cambios frontend requieren nuevo build, escaneo y revisión visual;
 los resultados previos corresponden a las imágenes antes del branding.
 No afirmar que el frontend nuevo está desplegado hasta comprobarlo.
+
+### Escaneo y actualización del frontend (02-12-2026)
+
+El desarrollador exportó cyberlens-frontend:latest a frontend-branding.tar
+y ejecutó Trivy 0.76.2 con HIGH/CRITICAL: Debian 12.15, 33 hallazgos
+(32 HIGH, 1 CRITICAL), sin hallazgos de esas severidades en los paquetes
+Node escaneados. El recuento coincide con la auditoría anterior; permanece
+CVE-2023-45853 y no se aplicaron exclusiones. Se ejecutó Compose up
+para frontend sin build/pull ni dependencias, healthy, seguido de
+nginx -t y recarga exitosa. El registro aportado comienza en docker save
+y no incluye git pull/build; confirmar que la imagen activa contiene
+el nuevo isotipo y los textos, y que el navegador los muestra.
+No confundir igualdad del recuento con ausencia de vulnerabilidades.
+Pendiente regresión completa y prueba funcional del navegador.
