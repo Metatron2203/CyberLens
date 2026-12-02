@@ -399,3 +399,23 @@ Conservar el respaldo privado y las etiquetas pre-audit.
 Pendientes: copia externa autorizada, prueba visual HTTPS, regresión
 completa, revisión del riesgo residual y procedimiento de renovación.
 Mantener acceso restringido. Evidencia aportada por el desarrollador.
+
+### Identidad de imágenes y presentación (02-12-2026)
+
+El desarrollador confirmó que los IDs de los tres contenedores activos
+coinciden con los tags candidatos locales escaneados. La captura de
+pantalla muestra el frontend inicial cargado por HTTPS, textos con
+acentos y el historial vacío de ese navegador. No demuestra aún POST
+desde el navegador ni persistencia entre recargas.
+
+Por solicitud del desarrollador se añadió un isotipo SVG inspirado en
+el logo original (ojo y escudo, adaptación a fondo oscuro), usado en
+cabecera y favicon; se sustituyó el distintivo técnico de versión por
+«Motor para tu protección» y se incluyeron consejos de navegación en
+el pie, conservando explícitamente que un riesgo bajo no garantiza
+seguridad. Se simplificaron los textos de historial y el mensaje de
+análisis complementario no disponible, sin modificar API ni detector.
+La versión técnica sigue disponible en /health y documentación.
+Estos cambios frontend requieren nuevo build, escaneo y revisión visual;
+los resultados previos corresponden a las imágenes antes del branding.
+No afirmar que el frontend nuevo está desplegado hasta comprobarlo.
