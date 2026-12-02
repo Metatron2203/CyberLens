@@ -61,7 +61,49 @@ Se detectó un segundo archivo docker-compose.yml, propuesta histórica de
 PostgreSQL; se archivó en docs/legacy-postgres.compose.yaml para dejar
 compose.yaml como única configuración autodetectada. No se eliminan volúmenes.
 
-Pendiente: análisis POST real con URL ficticia, aislamiento de sesión,
-persistencia tras recrear contenedores, privilegios efectivos y ausencia
-de archivos locales sensibles en los contenedores. Estas pruebas se realizan
-por el desarrollador; no se ha ejecutado Docker desde el entorno de revisión.
+### Resultado de cierre 6C (02-12-2026, registro del desarrollador)
+
+- Commit 52f64b1: compose config -q sin advertencias.
+- POST /api/analyze mediante Nginx con https://example.com/: 0/100,
+  low, ML no disponible y aviso de que bajo no garantiza seguridad.
+- GET /api/history con la cookie de sesión devolvió registro ID 1;
+  sin cookie no devolvió registros. Tras compose down (sin -v) y
+  compose up -d --wait, la misma sesión recuperó el ID 1 y su fecha.
+- Backend UID/GID 10001 (cyberlens); frontend UID/GID 1000 (node).
+  nginx -t correcto. /app del backend contiene solo app y requirements.txt
+  según el listado superficial; no demuestra ausencia exhaustiva de secretos.
+- Se observó texto UTF-8 mal interpretado en la salida de PowerShell;
+  comprobar en navegador antes de entrega.
+- Estas pruebas son evidencia local aportada por el desarrollador, no
+  una auditoría integral ni una reejecución del revisor.
+
+## Fase 6D — EC2 privado por túnel SSH (propuesta)
+
+Primero reproducir el despliegue local en Linux, sin exposición web pública.
+Crear una instancia Ubuntu Server 24.04 LTS x86_64, tipo t3.medium
+(2 vCPU, 4 GiB) como punto inicial para compilar en servidor, EBS gp3
+cifrado de 25 GiB. Ajustar tamaño y región según disponibilidad, créditos
+y presupuesto. No asumir gratuidad; revisar EC2, EBS, IPv4 y créditos CPU.
+Configurar alerta presupuestaria (no es un límite automático de gasto).
+
+Security group: solo TCP 22 desde la IP pública actual del desarrollador
+(/32 para IPv4); no abrir 80, 443, 8080, 3000 ni 8000 en esta fase.
+Exigir IMDSv2, clave SSH privada fuera del repositorio y de los archivos
+de aplicación. No copiar credenciales AWS ni claves al servidor.
+Instalar Docker Engine y Compose desde la documentación oficial:
+https://docs.docker.com/engine/install/ubuntu/
+Usar sudo docker compose, sin conceder acceso al socket innecesariamente.
+Clonar la rama de desarrollo mediante acceso de solo lectura si el
+repositorio es privado. No copiar datasets, joblib ni base local.
+Mantener compose.yaml con Nginx ligado a 127.0.0.1:8080.
+
+Desde Windows, sustituir la ruta de la clave y el host de EC2:
+    ssh -i "RUTA_CLAVE.pem" -N -L 127.0.0.1:8081:127.0.0.1:8080 ubuntu@HOST_EC2
+
+Acceder a http://localhost:8081 por el túnel. No es aún HTTPS público;
+el canal remoto viaja cifrado por SSH. Mantener la terminal del túnel
+abierta durante la prueba. Antes de publicar, preparar HTTPS, cookies
+Secure, límites de solicitudes, revisión de imágenes/dependencias,
+control de acceso y backups. No crear recursos sin autorización del
+titular ni afirmar que se han provisionado.
+
