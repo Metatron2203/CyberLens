@@ -519,3 +519,47 @@ las URLs durante el análisis. No se modificaron pesos o umbrales.
 Los puntajes no identifican por sí solos qué reglas contribuyeron.
 Pendiente: recarga del navegador, respaldo externo, continuidad TLS,
 revisión de riesgos y cierre de versión. Acceso restringido.
+
+### Caja negra exploratoria: imitaciones ficticias y redirecciones (02-12-2026)
+
+Resultados comunicados por el desarrollador (sin captura de cada
+entrada/indicador ni reproducción independiente):
+
+| Caso | Puntaje | Nivel |
+|---|---:|---|
+| SoloTodo ficticio | 7 | BAJO |
+| Mercado Libre ficticio | 0 | BAJO |
+| Steam ficticio | 7 | BAJO |
+| BancoEstado ficticio | 30 | MEDIO |
+| INACAP ficticio | 7 | BAJO |
+| ChileAtiende ficticio | 0 | BAJO |
+| HTTP y términos sensibles | 19 | BAJO |
+| Puerto no estándar | 53 | MEDIO |
+| Subdominios | 19 | BAJO |
+| Punycode | 33 | MEDIO |
+| Caja negra A | 7 | BAJO |
+| Caja negra B | 20 | BAJO |
+
+12 casos artificiales, 202 puntos acumulados, media 16,83, rango
+0–53, 9 BAJO, 3 MEDIO, 0 ALTO. Comparación descriptiva con los 10
+casos legítimos reportados (media 5,2). No son muestras independientes
+ni etiquetas de phishing confirmado; no inferir sensibilidad,
+especificidad o eficacia poblacional. Las cajas negras reproducen
+estructuras sintéticas, no la cadena real del caso histórico.
+
+Revisión estática: KNOWN_BRANDS contiene bancoestado y mercadopago,
+pero no solotodo, mercadolibre, steampowered, inacap ni chileatiende.
+La sustitución LEET es limitada; no implementa distancia de edición
+general. Los términos sensibles son principalmente ingleses y se
+suman por categoría. Las señales de redirección externa/anidada tienen
+peso cero por falta de calibración; se informa la señal, no se sigue
+la cadena ni se visita el destino. Esto explica limitaciones de
+cobertura, pero no permite atribuir cada puntaje sin indicadores.
+Hay discrepancias a verificar: por ejemplo, el caso A propuesto
+codificado tiene al menos cinco secuencias porcentuales (+8) y login
+(+7) según el código, mientras el desarrollador reportó 7.
+Reproducir con entradas exactas en el backend activo sin red ni datos
+personales, registrar indicadores, y distinguir entrada original de
+su representación redacted. No modificar reglas ni umbrales para
+forzar resultados en la muestra exploratoria. Mantener detector
+heurístico orientativo, acceso restringido y ML experimental.
