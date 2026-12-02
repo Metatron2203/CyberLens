@@ -30,7 +30,8 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
   nginx:
-    image: nginx:stable-alpine
+    image: cyberlens-nginx:latest
+    build: ./nginx
     ports:
       - "127.0.0.1:8080:80"
     volumes:
