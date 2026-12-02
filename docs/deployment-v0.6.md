@@ -461,3 +461,17 @@ directorio actual ya era backend. No registrar como 104/104 hasta
 instalar PyArrow en el entorno de pruebas y repetir. No instalar
 dependencias de investigación en EC2 ni reentrenar los modelos
 congelados. Evidencia aportada por el desarrollador.
+
+### Regresión completa aprobada (02-12-2026)
+
+El desarrollador reporta pip check sin incompatibilidades y ejecución
+de unittest discover -s tests -v en Windows: 104 pruebas, 5,755 s,
+OK sin fallos, errores ni omisiones. Las tres pruebas de lectura
+Parquet/Phish360 anteriormente omitidas ahora pasan. Continúan avisos
+de deprecación de TestClient/httpx y joblib/NumPy. No se atribuyen
+métricas de detección a la cantidad de pruebas unitarias.
+Pendientes: prueba funcional en navegador, continuidad TLS, copia
+externa del respaldo, revisión de riesgo residual y cierre de versión.
+La defensa académica está prevista para el 17-12-2026; se propone
+congelar el alcance técnico antes del 05-12-2026 para preparar la defensa.
+No se considera esta evidencia una autorización de exposición pública.
