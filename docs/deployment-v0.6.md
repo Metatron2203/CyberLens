@@ -215,3 +215,24 @@ https://docs.docker.com/reference/compose-file/merge/ .
 Estado: emisión confirmada por el desarrollador; overlay y configuración
 creados, ejecución y validación TLS pendientes. Aún no autorizado el
 acceso abierto a Internet ni verificada la seguridad integral.
+
+### Validación TLS en EC2 (02-12-2026)
+
+Registro del desarrollador, commit be09182:
+- Compose config -q y nginx -t (contenedor temporal y activo) correctos.
+- Overlay iniciado; frontend/backend healthy; Nginx activo.
+- Publicación única 0.0.0.0:443->443/tcp. El 80/tcp mostrado por la
+  imagen de Nginx no es un puerto publicado en el host. Backend y
+  frontend conservan sus puertos internos.
+- curl --fail --resolve IP:443:127.0.0.1 https://IP/health sin -k
+  devuelve ok/0.5.0: TLS, identidad IP y cadena aceptadas por curl
+  desde EC2. No comprueba todavía alcance externo ni todos los
+  protocolos/cifrados disponibles.
+- Mensaje de entrada de Nginx sobre archivo de configuración solo
+  lectura esperado; comprobación de sintaxis exitosa.
+- Pendiente prueba desde Windows por HTTPS directo con regla 443
+  limitada a IP autorizada, navegador, análisis, cookie Secure/HttpOnly,
+  historial, cabeceras y rate limiting. Mantener 80 cerrado salvo
+  validación/renovación y no autorizar acceso indiscriminado.
+- Renovación automática, auditoría de seguridad y pruebas de carga
+  pendientes. Evidencia aportada, no ejecución independiente.
