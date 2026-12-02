@@ -107,3 +107,22 @@ Secure, límites de solicitudes, revisión de imágenes/dependencias,
 control de acceso y backups. No crear recursos sin autorización del
 titular ni afirmar que se han provisionado.
 
+### Resultado parcial 6D — AWS Academy (02-12-2026)
+
+Según la salida de terminal aportada por el desarrollador:
+- Instancia académica Ubuntu 24.04.5 LTS x86_64, 2 vCPU, 3,7 GiB
+  de RAM y 22 GB disponibles antes de instalar Docker.
+- Docker Engine 29.10.1 y Compose 5.8.1; hello-world exitoso.
+- Clon de la rama feature/aws-deployment-v0.6, commit b10b8bb.
+- Build de frontend y backend terminado en 71,1 s; ambos healthy,
+  Nginx activo y volumen nuevo cyberlens_cyberlens_data.
+- Puertos 3000 y 8000 internos; único puerto publicado por Compose:
+  127.0.0.1:8080.
+- GET /health devuelve ok/0.5.0; GET /api/ml/status devuelve
+  trained=false y texto en español correctamente codificado.
+- No se ha comprobado aún el navegador mediante túnel SSH, el POST
+  remoto, las reglas efectivas de AWS, IMDSv2, ni HTTPS público.
+- Se evita publicar la IP temporal y la ruta privada de la clave.
+  Los créditos y la duración de la instancia dependen del laboratorio.
+  No se ha verificado acceso ni disponibilidad fuera de la sesión.
+- Evidencia reportada, no ejecución independiente del revisor.
