@@ -563,3 +563,47 @@ personales, registrar indicadores, y distinguir entrada original de
 su representación redacted. No modificar reglas ni umbrales para
 forzar resultados en la muestra exploratoria. Mantener detector
 heurístico orientativo, acceso restringido y ML experimental.
+
+### Candidato de cobertura de marcas (02-12-2026)
+
+Por solicitud del desarrollador, se amplió el catálogo operativo a
+54 entidades y 115 dominios de referencia únicos (versión 2026-12-02.1).
+Archivo app/analyzer/brand_catalog.py: catálogo local versionado,
+no base de reputación en vivo ni lista de sitios certificados.
+Selección inicial basada en servicios habituales y referencias públicas,
+incluidos CMF Educa (https://www.cmfchile.cl/educa/621/w3-article-27676.html),
+SoloTodo (https://www.solotodo.cl/legal_information?tab=0),
+ChileAtiende (https://www.chileatiende.gob.cl/),
+INACAP (https://portal.inacap.cl/), Steam
+(https://store.steampowered.com/), y sitios de las entidades.
+No se ha comprobado exhaustivamente la titularidad, vigencia ni
+todos los dominios regionales y alternativos; mantener revisión manual.
+
+Coincidencia de etiquetas, segmentos unidos por guiones, alias,
+sustituciones visuales y distancia de una edición (incluida
+transposición adyacente) para alias de seis o más caracteres,
+excepto nombres ambiguos. Se agregan términos españoles por
+segmento. Se mantiene un máximo de una señal de marca por URL,
+20 puntos por mención y 30 por imitación; sin cambios en los
+umbrales. Una mención puede quedar en BAJO y seguir siendo una
+advertencia. No se sigue ninguna URL ni se confirma reputación.
+Las referencias se comparan por límite de etiqueta DNS, no por
+sufijo arbitrario, y no desactivan otras señales estructurales.
+No hay garantía de ausencia de falsos positivos, homógrafos
+Unicode o imitaciones no contempladas.
+
+Se preservan las constantes originales de lexical-v1 y las 25
+características del ML. No se reentrenan ni promueven modelos.
+La heurística sí cambió: sus métricas históricas corresponden a
+la versión anterior, no al candidato nuevo. No atribuirle esos
+resultados sin nueva evaluación independiente.
+
+Diez métodos nuevos de unittest en tests/test_brand_catalog.py
+(con subcasos para referencias y ejemplos reservados .test),
+incluyen prueba de compatibilidad ML. Esperar 114 pruebas si
+la suite anterior mantiene sus 104 métodos. Casos exploratorios
+ya conocidos sirven como regresión, no como validación ciega.
+Cambios incorporados en rama candidata, aún sin ejecutar suite,
+reconstruir, reescanear ni desplegar. Reproducir discrepancias de
+la línea base y evaluar casos legítimos/no relacionados nuevos;
+mantener acceso restringido. No publicar todavía.
