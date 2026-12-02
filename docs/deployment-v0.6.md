@@ -682,3 +682,32 @@ ejecutados. Verificar versión, entradas e indicadores del motor y API
 antes de cerrar la comparación. No alterar pesos para ajustar la
 muestra. No interpretar casos artificiales de regresión como
 sensibilidad de detección de phishing real.
+
+### Comparación reproducida en contenedor activo (02-12-2026)
+
+Evidencia del desarrollador: dc_tls exec backend, catálogo 2026-12-02.1.
+Las entradas exactas de los seis casos reproducidos dan:
+
+| Caso | Anterior | Actual | Señales nuevas/actuales |
+|---|---:|---:|---|
+| SoloTodo | 7 | 37 | Imitación +30, término sensible +7 |
+| Mercado Libre | 0 | 37 | Imitación +30, término sensible +7 |
+| Steam | 7 | 37 | Imitación +30, término sensible +7 |
+| BancoEstado | 30 | 37 | Imitación +30, término sensible +7 |
+| INACAP | 7 | 37 | Imitación +30, término sensible +7 |
+| ChileAtiende | 0 | 27 | Mención +20, término sensible +7 |
+
+Media 8,50 -> 35,33; casos con >=25 puntos 1/6 -> 6/6.
+Se sustituyen los puntajes preliminares de 33 para esta comparación
+del motor. La causa exacta de la discrepancia anterior en navegador
+no está establecida; comprobar respuesta de API y presentación.
+Ocho dominios de referencia (Amazon, AliExpress, Facebook, Falabella,
+Banco de Chile, Santander, Entel, Starken) y example.org como control:
+9/9 BAJO, 0 puntos, sin indicadores impresos. Health HTTPS ok, API
+todavía 0.5.0. La importación y el análisis confirman el catálogo
+activo; no se ha comprobado el ID exacto de imagen en este registro.
+Las pruebas no son una evaluación independiente de detección:
+las seis imitaciones son regresiones y las referencias forman parte
+del catálogo. Pendiente comprobar API y persistencia en navegador,
+casos nuevos fuera de los usados en desarrollo, copia externa,
+continuidad TLS, riesgos residuales y cierre de versión.
