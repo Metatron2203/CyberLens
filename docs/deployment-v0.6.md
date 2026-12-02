@@ -278,3 +278,40 @@ e imágenes, renovación del certificado, backup/restauración, comprobación
 de reglas efectivas de AWS y revisión previa a cualquier acceso público.
 Mantener acceso HTTPS restringido a IP autorizada. Evidencia reportada,
 no reejecutada de manera independiente.
+
+## Auditoría inicial de imágenes y remediación candidata (02-12-2026)
+
+Trivy 0.76.2, base de vulnerabilidades descargada el mismo día,
+escaneo de tar exportados de las imágenes desplegadas, HIGH/CRITICAL:
+
+| Imagen | SO HIGH | Lenguaje HIGH | CRITICAL | Total |
+|---|---:|---:|---:|---:|
+| Backend Debian 13.8 | 54 | 3 | 0 | 57 |
+| Frontend Debian 12.15 | 38 | 1 | 1 | 40 |
+| Nginx Alpine 3.24.4 | 10 | 0 | 0 | 10 |
+| Total | 102 | 4 | 1 | 107 |
+
+Son hallazgos paquete-CVE, no CVE únicas ni explotación demostrada.
+Starlette 0.47.3: CVE-2025-62727, CVE-2026-48818, CVE-2026-54283;
+última corrección indicada por el escáner 1.3.1. FastAPI 0.116.1
+requiere una serie antigua de Starlette; candidato FastAPI 0.162.7,
+sujeto a resolución de dependencias y regresión.
+Frontend: tar 7.5.22 de npm global (CVE-2026-140252); no se requiere
+npm en runtime standalone. CVE-2023-45853 en zlib1g Debian 12,
+will_not_fix; Debian indica que contrib/minizip no se compila desde
+ese paquete fuente (https://security-tracker.debian.org/tracker/CVE-2023-45853).
+Verificar alcance; no ocultar el hallazgo. Nginx: 10 hallazgos en
+libcrypto3, libssl3 y libxml2, con versiones corregidas indicadas.
+También hay parches disponibles para libzstd1, PAM y zlib.
+Gran parte de los demás hallazgos carece de versión corregida reportada.
+
+Cambios candidatos: apt-get upgrade en imágenes Debian runtime;
+FastAPI 0.162.7 y pip check; retirar npm/corepack/yarn globales solo
+del runtime Node; Dockerfile de Nginx con apk upgrade. No cambiar
+la lógica del analizador ni reemplazar los servicios activos hasta
+reconstruir, reescanear y probar. No usar --ignore-unfixed.
+Los cambios no se han construido ni ejecutado desde el revisor.
+Mantener acceso restringido; no afirmar eliminación de vulnerabilidades.
+Los tags base siguen siendo mutables; registrar digests y revisar
+parches futuros. Conservar las imágenes previas como respaldo antes
+de construir; no ejecutar down -v ni subir los tar/DB/claves a Git.
