@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!next.config.ts
+!next-env.d.ts
+!tsconfig.json
+!postcss.config.mjs
+!postcss.config.js
+!postcss.config.cjs
+!app/
+!app/**
+!public/
+!public/**
+**/.env*
+**/*.pem
+**/*.key
