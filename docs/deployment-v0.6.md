@@ -446,3 +446,18 @@ del frontend conserva 33 hallazgos Debian (32 HIGH, 1 CRITICAL).
 Pendientes: suite completa en entorno separado, regresión web funcional,
 continuidad TLS, respaldo externo y decisión documentada sobre riesgos
 residuales. Mantener acceso restringido y PR en borrador.
+
+### Regresión en Windows (02-12-2026)
+
+El desarrollador actualizó el código a 1abfa77 y creó un entorno
+Python 3.12 separado con requirements-ml.txt. FastAPI 0.162.7,
+Starlette 1.10.0, NumPy 2.5.5 y joblib 1.5.2 instalados; pip check
+sin incompatibilidades. Tres ejecuciones de unittest discover -s tests
+-v: 104 descubiertas, 101 exitosas, 3 omitidas por PyArrow opcional,
+0 fallos y 0 errores. Duraciones 19,425 s, 3,148 s y 3,156 s.
+Advertencias de deprecación en TestClient/httpx y joblib/NumPy;
+no impidieron las pruebas. El error cd backend se debe a que el
+directorio actual ya era backend. No registrar como 104/104 hasta
+instalar PyArrow en el entorno de pruebas y repetir. No instalar
+dependencias de investigación en EC2 ni reentrenar los modelos
+congelados. Evidencia aportada por el desarrollador.
