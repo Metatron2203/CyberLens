@@ -8,6 +8,7 @@ import re
 from urllib.parse import parse_qsl, unquote, urlparse
 
 from app.analyzer.redirect_analysis import inspect_redirect_parameters
+from app.analyzer.brand_catalog import detect_brand_signal
 
 SUSPICIOUS_TERMS = {
     "login", "verify", "verification", "secure", "account", "update",
@@ -20,8 +21,8 @@ SHORTENER_HOSTS = {
     "buff.ly", "cutt.ly", "rebrand.ly",
 }
 
-# Conjunto pequeño y explícito para un MVP educativo. No es una lista exhaustiva
-# de dominios oficiales ni un motor fiable de brand impersonation.
+# Constantes históricas de lexical-v1: no ampliar sin versionar el esquema ML.
+# El analizador operativo utiliza brand_catalog.py.
 KNOWN_BRANDS = {
     "google": ("google.com", "google.cl", "googleusercontent.com", "gstatic.com"),
     "paypal": ("paypal.com", "paypalobjects.com"),
@@ -146,10 +147,20 @@ def analyze_url(url: str) -> dict:
     if len(re.findall(r"%[0-9a-fA-F]{2}", url)) >= 5:
         add("Contenido codificado", "La URL contiene varias secuencias porcentualmente codificadas.", 8, "medium")
 
-    found_host = sorted(term for term in SUSPICIOUS_TERMS if term in hostname)
+    # Términos españoles de la heurística operativa. Coincidencia por
+    # segmento para reducir alertas en palabras más largas. No cambia lexical-v1.
+    spanish_terms = {"verificar", "verificacion", "verificación", "contrasena",
+                     "contraseña", "recuperar", "actualizar", "desbloquear",
+                     "credenciales", "iniciar-sesion", "iniciar-sesión"}
+    other_text = (unquote(parsed.path) + "?" + unquote(parsed.query)).lower()
+    def spanish_matches(text: str) -> set[str]:
+        return {term for term in spanish_terms
+                if re.search(r"(?<![\w])" + re.escape(term) + r"(?![\w])", text)}
+
+    found_host = sorted({term for term in SUSPICIOUS_TERMS if term in hostname} | spanish_matches(hostname))
     found_other = sorted(
-        term for term in SUSPICIOUS_TERMS
-        if term in (unquote(parsed.path) + "?" + unquote(parsed.query)).lower() and term not in found_host
+        ({term for term in SUSPICIOUS_TERMS if term in other_text}
+         | spanish_matches(other_text)) - set(found_host)
     )
     if found_host:
         add("Términos sensibles en el dominio", "El dominio contiene términos asociados a acceso, pagos o verificación: " + ", ".join(found_host), 14, "medium")
@@ -163,21 +174,14 @@ def analyze_url(url: str) -> dict:
     if redirect_signals.external_host:
         add("Destino en otro host", "La URL anidada apunta fuera del host inicial y sus subdominios. Esto también puede ocurrir en sitios legítimos.", 0, "medium")
 
-    # Regla de alerta adicional; las marcas se usan como patrones ilustrativos.
-    # Se excluyen dominios reconocidos de cada marca y sus subdominios.
+    # Catálogo operativo independiente del extractor ML histórico.
     if not is_ip:
-        for brand, official_domains in KNOWN_BRANDS.items():
-            if _is_official_host(hostname, official_domains):
-                continue
-            labels = re.split(r"[.-]", hostname)
-            possible_typo = any(label.translate(LEET_REPLACEMENTS) == brand and label != brand for label in labels)
-            brand_mention = any(brand in label for label in labels)
-            if possible_typo:
-                add("Posible imitación visual de marca", f"Un segmento del dominio se parece a '{brand}' mediante sustituciones de caracteres; no demuestra fraude.", 30, "high")
-            elif brand_mention:
-                add("Marca conocida fuera de sus dominios habituales", f"El dominio menciona '{brand}' pero no coincide con la lista limitada de dominios habituales; puede ser legítimo.", 20, "medium")
-            if possible_typo or brand_mention:
-                break
+        brand_signal = detect_brand_signal(hostname)
+        if brand_signal is not None:
+            if brand_signal.kind == "typo":
+                add("Posible imitación visual de marca", f"Un segmento del dominio se parece a '{brand_signal.brand}' mediante una variación de caracteres; no demuestra fraude.", 30, "high")
+            else:
+                add("Marca conocida fuera de sus dominios habituales", f"El dominio menciona '{brand_signal.brand}' pero no coincide con la lista limitada de dominios habituales; puede ser legítimo.", 20, "medium")
 
     if re.search(r"[^a-z0-9.:-]", hostname):
         add("Caracteres inusuales en el dominio", "El nombre del servidor contiene caracteres fuera del conjunto habitual.", 12, "medium")
