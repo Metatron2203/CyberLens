@@ -607,3 +607,16 @@ Cambios incorporados en rama candidata, aún sin ejecutar suite,
 reconstruir, reescanear ni desplegar. Reproducir discrepancias de
 la línea base y evaluar casos legítimos/no relacionados nuevos;
 mantener acceso restringido. No publicar todavía.
+
+### Regresión del catálogo ampliado (02-12-2026)
+
+El desarrollador actualizó Windows al commit 834fbbe y ejecutó
+test_brand_catalog.py: 10/10 métodos correctos en 0,095 s.
+Suite completa: 114/114 pruebas correctas en 4,561 s, sin omisiones
+ni fallos. Continúan avisos de deprecación de TestClient/httpx
+y joblib/NumPy. Las pruebas verifican los casos incluidos, no
+demuestran precisión de detección en Internet ni titularidad de
+todos los dominios de referencia. Pendiente build, escaneo y prueba
+del backend actualizado en EC2, comparación con entradas exactas,
+casos nuevos y revisión de falsos positivos. No recalibrar pesos
+con los casos de regresión. Mantener acceso restringido.
