@@ -315,3 +315,32 @@ Mantener acceso restringido; no afirmar eliminación de vulnerabilidades.
 Los tags base siguen siendo mutables; registrar digests y revisar
 parches futuros. Conservar las imágenes previas como respaldo antes
 de construir; no ejecutar down -v ni subir los tar/DB/claves a Git.
+
+### Segundo escaneo (02-12-2026, candidato a57b811)
+
+Build completo 37/37, 79,8 s; FastAPI 0.162.7, Starlette 1.10.0,
+pip check sin incompatibilidades. Trivy 0.76.2, HIGH/CRITICAL,
+mismas opciones y caché de DB, dos ejecuciones con igual resultado:
+
+| Imagen | Antes | Después HIGH | Después CRITICAL | Después total |
+|---|---:|---:|---:|---:|
+| Backend | 57 | 53 | 0 | 53 |
+| Frontend | 40 | 32 | 1 | 33 |
+| Nginx | 10 | 0 | 0 | 0 |
+| Total | 107 | 85 | 1 | 86 |
+
+Reducción neta 21 hallazgos paquete-CVE (19,63 %). No son CVE únicas.
+Dependencias Python y Node escaneadas: 0 HIGH/CRITICAL; Nginx: 0
+HIGH/CRITICAL. Los 86 restantes corresponden a paquetes Debian, sin
+versión corregida indicada en el informe. CVE-2023-45853 sigue
+contabilizada como CRITICAL en zlib1g Bookworm; Debian Security Tracker
+explica que contrib/minizip no se construye en ese paquete fuente de
+Bookworm (https://security-tracker.debian.org/tracker/CVE-2023-45853).
+No excluirla ni declarar ausencia de riesgo sin verificar inventario.
+Persisten otros riesgos; no se ha auditado el host ni todas las severidades.
+
+Imágenes nuevas construidas y escaneadas, no hay evidencia aún de
+sustitución de los contenedores activos. Pendiente regresión funcional,
+backup verificable y despliegue restringido, revisión de los riesgos
+residuales y renovación TLS. No abrir 443 a todo Internet.
+Evidencia aportada por el desarrollador, no reejecución del revisor.
