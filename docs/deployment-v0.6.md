@@ -257,3 +257,24 @@ Pendientes: confirmar cabeceras, aislamiento de sesiones en HTTPS,
 límites de solicitudes con una prueba breve y controlada, renovación,
 revisión de dependencias/imágenes, backups y revisión visual. No se
 afirma que el servicio esté preparado para exposición indiscriminada.
+
+### Controles de seguridad HTTPS (02-12-2026)
+
+Resultados aportados por el desarrollador:
+- GET /health desde Windows: HTTP 200, Server: nginx sin versión,
+  X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer,
+  X-Frame-Options: DENY.
+- GET /api/history sin cookie desde Windows: [].
+- Prueba breve en EC2 contra /health mediante curl, validando TLS,
+  30 peticiones totales con hasta 6 procesos simultáneos:
+  15 HTTP 200 y 15 HTTP 429; ninguna respuesta 5xx reportada.
+  Confirma la aplicación del límite ante esa ráfaga, no el rendimiento
+  máximo, capacidad multiusuario ni resistencia DDoS.
+- Los errores posteriores de PowerShell corresponden a comandos Bash
+  pegados en Windows; no invalidan la ejecución correcta en EC2.
+
+Pendientes: prueba visual en navegador, auditoría de dependencias
+e imágenes, renovación del certificado, backup/restauración, comprobación
+de reglas efectivas de AWS y revisión previa a cualquier acceso público.
+Mantener acceso HTTPS restringido a IP autorizada. Evidencia reportada,
+no reejecutada de manera independiente.
