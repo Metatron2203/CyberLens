@@ -126,3 +126,24 @@ Según la salida de terminal aportada por el desarrollador:
   Los créditos y la duración de la instancia dependen del laboratorio.
   No se ha verificado acceso ni disponibilidad fuera de la sesión.
 - Evidencia reportada, no ejecución independiente del revisor.
+
+### Medición puntual de recursos EC2 (02-12-2026)
+
+Registro aportado por el desarrollador mediante docker stats --no-stream,
+free -h y df -h /:
+
+| Servicio | CPU puntual | Memoria |
+|---|---:|---:|
+| Nginx | 0,00 % | 3,426 MiB |
+| Frontend | 24,29 % | 42,68 MiB |
+| Backend | 36,51 % | 51,89 MiB |
+| Suma | 60,80 % | 97,996 MiB |
+
+Host: 3,7 GiB RAM total, 766 MiB usados, 3,0 GiB disponibles;
+sin swap. Disco raíz: 24 G, 4,1 G usados, 20 G disponibles (18 %).
+La memoria de los tres contenedores equivale aproximadamente al 2,55 %
+del límite mostrado de 3,742 GiB, compartido por los servicios.
+La suma CPU no es una utilización normalizada de todo el host ni una
+medición sostenida. No se ha ejecutado una prueba de carga ni se
+puede inferir capacidad de usuarios simultáneos de esta muestra.
+Pendiente confirmar POST e historial desde el navegador vía SSH.
