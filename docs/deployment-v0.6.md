@@ -344,3 +344,25 @@ sustitución de los contenedores activos. Pendiente regresión funcional,
 backup verificable y despliegue restringido, revisión de los riesgos
 residuales y renovación TLS. No abrir 443 a todo Internet.
 Evidencia aportada por el desarrollador, no reejecución del revisor.
+
+### Regresión inicial del candidato (02-12-2026)
+
+Prueba con TestClient en cyberlens-backend:latest, sin red, base
+SQLite temporal en /tmp, COOKIE_SECURE=true y origen HTTPS de prueba.
+Seis comprobaciones exitosas según salida del desarrollador:
+health, análisis example.com con riesgo 0, cookie Secure/HttpOnly,
+historial de una entrada, historial vacío sin sesión y rechazo 422
+de una URL inválida. Starlette emitió una advertencia de deprecación
+de httpx en TestClient; no hubo fallo. La suite completa de regresión
+no se ha repetido aún y esta prueba no valida el frontend ni Nginx.
+
+Siguiente paso: backup SQLite consistente usando sqlite3.Connection.backup
+desde el backend activo, con origen de solo lectura, archivo privado
+fuera de Git y verificación PRAGMA integrity_check sobre una copia
+separada. Una copia en el mismo disco no protege contra pérdida de EC2;
+conservar una copia autorizada fuera del laboratorio si es necesario.
+No reemplazar la base activa para probar restauración. Después comprobar
+nginx -t del candidato y actualizar con Compose --no-build --pull never
+manteniendo HTTPS restringido. Verificar salud, análisis, sesión,
+persistencia y cabeceras; conservar etiquetas pre-audit para rollback.
+No ejecutar down -v. Riesgo residual y renovación TLS pendientes.
