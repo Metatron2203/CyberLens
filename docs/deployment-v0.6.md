@@ -475,3 +475,18 @@ externa del respaldo, revisión de riesgo residual y cierre de versión.
 La defensa académica está prevista para el 17-12-2026; se propone
 congelar el alcance técnico antes del 05-12-2026 para preparar la defensa.
 No se considera esta evidencia una autorización de exposición pública.
+
+### Pruebas funcionales en navegador (02-12-2026)
+
+Capturas aportadas por el desarrollador: example.com 0/100 BAJO;
+IP reservada 192.0.2.10 sobre HTTP con /login 45/100 MEDIO
+(HTTP +12, IP +26, términos sensibles +7); URL anidada de prueba
+example.org a external.test 7/100 BAJO (término sensible +7,
+URL anidada y destino externo informativos +0). Entrada invalid
+rechazada con mensaje comprensible. Historial muestra los tres
+análisis válidos con rutas y parámetros omitidos. No se acredita
+recarga explícita por las capturas ni detección de phishing real.
+Pendiente comprobar persistencia tras recarga y ampliar casos
+legítimos con dominios públicos conocidos, sin cambiar los umbrales
+para favorecer esos casos ni presentar una muestra pequeña como
+validación estadística. No se ha confirmado aún copia externa.
