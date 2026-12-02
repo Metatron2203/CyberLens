@@ -32,7 +32,8 @@ type HistoryItem = Result & {
   created_at: string;
 };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+// "/" en el build Docker usa el mismo origen del navegador, vía Nginx.
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
 
 function levelLabel(level: string) {
   if (level === "high") return "ALTO";
