@@ -382,3 +382,20 @@ comprobación de IDs de imagen activos y regresión completa. No borrar
 el volumen SQLite ni las imágenes pre-audit. Mantener 443 restringido
 y 80 cerrado. Backup e integridad comprobados según salida del
 desarrollador; no se ha probado todavía recuperación ante pérdida de EC2.
+
+### Restauración aislada y despliegue de remediación (02-12-2026)
+
+El desarrollador restauró el respaldo SQLite en un contenedor
+temporal sin red ni volumen de producción; integrity_check = ok.
+Después ejecutó Compose up -d --wait --no-build --pull never:
+tres servicios iniciados, frontend y backend healthy, Nginx activo
+en 443, nginx -t correcto. FastAPI 0.162.7 y Starlette 1.10.0
+confirmados dentro del backend activo. curl con validación TLS
+desde EC2 devuelve status ok / API 0.5.0.
+No se ha comprobado aún la identidad exacta de las tres imágenes
+activas frente a los IDs auditados, ni la regresión completa posterior
+al despliegue, ni continuidad de historial con sesión previa.
+Conservar el respaldo privado y las etiquetas pre-audit.
+Pendientes: copia externa autorizada, prueba visual HTTPS, regresión
+completa, revisión del riesgo residual y procedimiento de renovación.
+Mantener acceso restringido. Evidencia aportada por el desarrollador.
