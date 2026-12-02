@@ -433,3 +433,16 @@ y no incluye git pull/build; confirmar que la imagen activa contiene
 el nuevo isotipo y los textos, y que el navegador los muestra.
 No confundir igualdad del recuento con ausencia de vulnerabilidades.
 Pendiente regresión completa y prueba funcional del navegador.
+
+### Validación visual del branding (02-12-2026)
+
+El desarrollador confirmó el archivo SVG en /app/public (767 bytes)
+y HTTP 200 para /cyberlens-mark.svg mediante TLS validado desde EC2.
+La captura del navegador muestra isotipo, favicon, nuevo distintivo,
+historial y consejos de navegación, con acentos correctamente visibles.
+Se confirma el branding en ejecución, no aún la prueba de análisis
+desde el navegador ni la persistencia tras recargar. El escaneo previo
+del frontend conserva 33 hallazgos Debian (32 HIGH, 1 CRITICAL).
+Pendientes: suite completa en entorno separado, regresión web funcional,
+continuidad TLS, respaldo externo y decisión documentada sobre riesgos
+residuales. Mantener acceso restringido y PR en borrador.
