@@ -490,3 +490,32 @@ Pendiente comprobar persistencia tras recarga y ampliar casos
 legítimos con dominios públicos conocidos, sin cambiar los umbrales
 para favorecer esos casos ni presentar una muestra pequeña como
 validación estadística. No se ha confirmado aún copia externa.
+
+### Casos legítimos complementarios (02-12-2026)
+
+Puntajes reportados por el desarrollador tras analizar las diez URLs
+propuestas en el navegador (no reejecutados por el revisor):
+
+| URL de prueba | Puntaje /100 | Nivel |
+|---|---:|---|
+| https://www.solotodo.cl/ | 7 | BAJO |
+| https://www.mercadolibre.cl/ | 0 | BAJO |
+| https://store.steampowered.com/ | 7 | BAJO |
+| https://www.bancoestado.cl/ | 6 | BAJO |
+| https://portal.inacap.cl/ | 6 | BAJO |
+| https://www.chileatiende.gob.cl/ | 12 | BAJO |
+| https://www.solotodo.cl/login | 7 | BAJO |
+| https://store.steampowered.com/login/?l=spanish&redir=&redir_ssl=1 | 7 | BAJO |
+| https://www.mercadolibre.cl/tienda/mercado-libre | 0 | BAJO |
+| https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home.html | 0 | BAJO |
+
+Promedio 5,2; mínimo 0; máximo 12; tres casos con 0 puntos.
+Umbrales del código: BAJO 0–24, MEDIO 25–54, ALTO 55–100.
+Ningún caso cruzó el umbral de 25. Muestra de conveniencia con
+dominios repetidos y sin casos positivos: no estima precisión, recall
+ni FPR poblacional, ni acredita que todas las páginas estén libres
+de amenazas o que las rutas respondan actualmente. No se visitan
+las URLs durante el análisis. No se modificaron pesos o umbrales.
+Los puntajes no identifican por sí solos qué reglas contribuyeron.
+Pendiente: recarga del navegador, respaldo externo, continuidad TLS,
+revisión de riesgos y cierre de versión. Acceso restringido.
