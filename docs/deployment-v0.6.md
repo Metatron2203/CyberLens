@@ -51,6 +51,17 @@ origen permitido, firewall, controles de abuso, backups y revisión
 de logs. No se afirma que la heurística garantice seguridad de sitios.
 Los modelos no se promueven debido a los resultados de Phish360.
 
-Pendiente: build real en Docker y pruebas de API, sesión, persistencia,
-privilegios y ausencia de datasets/modelos. No se han ejecutado los
-contenedores desde el entorno de revisión.
+## Validación local observada (6C)
+
+El desarrollador confirmó en Windows, commit 09a9200: build de ambas
+imágenes completado en 51,4 s, backend y frontend healthy, Nginx activo,
+único puerto publicado 127.0.0.1:8080 y volumen SQLite creado.
+GET /health devolvió ok/0.5.0 y GET /api/ml/status trained=false.
+Se detectó un segundo archivo docker-compose.yml, propuesta histórica de
+PostgreSQL; se archivó en docs/legacy-postgres.compose.yaml para dejar
+compose.yaml como única configuración autodetectada. No se eliminan volúmenes.
+
+Pendiente: análisis POST real con URL ficticia, aislamiento de sesión,
+persistencia tras recrear contenedores, privilegios efectivos y ausencia
+de archivos locales sensibles en los contenedores. Estas pruebas se realizan
+por el desarrollador; no se ha ejecutado Docker desde el entorno de revisión.
