@@ -366,3 +366,19 @@ nginx -t del candidato y actualizar con Compose --no-build --pull never
 manteniendo HTTPS restringido. Verificar salud, análisis, sesión,
 persistencia y cabeceras; conservar etiquetas pre-audit para rollback.
 No ejecutar down -v. Riesgo residual y renovación TLS pendientes.
+
+### Backup previo al despliegue (02-12-2026)
+
+El desarrollador generó una copia consistente mediante sqlite3.backup
+desde el backend activo, con origen de solo lectura, fuera del repositorio.
+Archivo de 20 KiB, permisos 0600 y PRAGMA integrity_check = ok.
+También ejecutó nginx -t sobre la imagen candidata mediante Compose:
+sintaxis correcta y prueba exitosa. El mensaje sobre configuración
+de solo lectura es esperado.
+
+Pendiente: restauración aislada, copia externa autorizada, despliegue
+de las imágenes auditadas sin reconstruir ni descargar otras imágenes,
+comprobación de IDs de imagen activos y regresión completa. No borrar
+el volumen SQLite ni las imágenes pre-audit. Mantener 443 restringido
+y 80 cerrado. Backup e integridad comprobados según salida del
+desarrollador; no se ha probado todavía recuperación ante pérdida de EC2.
