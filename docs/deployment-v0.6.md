@@ -146,4 +146,21 @@ del límite mostrado de 3,742 GiB, compartido por los servicios.
 La suma CPU no es una utilización normalizada de todo el host ni una
 medición sostenida. No se ha ejecutado una prueba de carga ni se
 puede inferir capacidad de usuarios simultáneos de esta muestra.
-Pendiente confirmar POST e historial desde el navegador vía SSH.
+POST e historial por túnel SSH confirmados mediante PowerShell; revisión visual pendiente.
+
+### Cierre funcional 6D — acceso remoto (02-12-2026)
+
+Desde Windows PowerShell 5.1, a través de localhost:8081 y túnel SSH:
+- GET /health: ok, cyberlens-api, versión 0.5.0.
+- POST /api/analyze con https://example.com/: riesgo 0, low, aviso de
+  que no garantiza seguridad, ML no disponible.
+- GET /api/history con la misma sesión recuperó ID 1, fecha UTC
+  2026-12-02T04:22:48.787318. Compatible con la base independiente de EC2.
+- PowerShell 5.1 muestra mojibake en mensaje ML; curl en Ubuntu mostró
+  acentos correctos. Revisión visual del navegador todavía pendiente.
+
+Se confirma el recorrido funcional remoto privado. No equivale a un
+servicio web público ni a una auditoría de seguridad. Fase 6E: revisar
+restricciones de AWS Academy, reglas efectivas de entrada e IMDSv2,
+plan de TLS, protección contra abuso, dependencias e imágenes antes de
+exposición pública. No publicar el puerto 8080 directamente.
