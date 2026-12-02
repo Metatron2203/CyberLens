@@ -236,3 +236,24 @@ Registro del desarrollador, commit be09182:
   validación/renovación y no autorizar acceso indiscriminado.
 - Renovación automática, auditoría de seguridad y pruebas de carga
   pendientes. Evidencia aportada, no ejecución independiente.
+
+### Validación HTTPS desde Windows (02-12-2026)
+
+Salida aportada por el desarrollador:
+- curl.exe --fail https://IP/health, sin -k: ok, cyberlens-api, 0.5.0.
+- POST /api/analyze con https://example.com/: riesgo 0, low y aviso
+  de que no garantiza seguridad. ML no disponible según planificación.
+- GET /api/history con la misma sesión recuperó ID 2, fecha
+  2026-12-02T05:04:58.964842.
+- PowerShell GetCookies confirmó cyberlens_session, Secure=True,
+  HttpOnly=True, Path=/. No se registró el valor de la cookie.
+- Acceso directo HTTPS desde Windows confirmado, sin túnel para la API.
+  No demuestra acceso desde otras redes ni verifica reglas efectivas
+  del grupo de seguridad. El acceso debe seguir restringido.
+- Persisten caracteres mal interpretados por PowerShell 5.1; la revisión
+  visual del navegador sigue pendiente.
+
+Pendientes: confirmar cabeceras, aislamiento de sesiones en HTTPS,
+límites de solicitudes con una prueba breve y controlada, renovación,
+revisión de dependencias/imágenes, backups y revisión visual. No se
+afirma que el servicio esté preparado para exposición indiscriminada.
