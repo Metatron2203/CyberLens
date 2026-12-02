@@ -13,7 +13,7 @@ BRAND_CATALOG = (
     ("amazon", ("amazon",), ("amazon.com", "amazon.cl", "amazon.es", "amazon.co.uk", "amazon.de", "amazon.fr", "amazon.it", "amazon.ca", "amazon.com.mx", "amazon.com.br", "amazon.co.jp",)),
     ("aliexpress", ("aliexpress",), ("aliexpress.com",)),
     ("paypal", ("paypal",), ("paypal.com", "paypalobjects.com",)),
-    ("mercadolibre", ("mercadolibre",), ("mercadolibre.cl", "mercadolibre.com", "mercadolibre.com.ar", "mercadolibre.com.mx", "mercadolibre.com.co", "mercadolibre.com.pe", "mercadolibre.com.uy", "mercadolibre.com.ec", "mercadolivre.com.br", "meli.la",)),
+    ("mercadolibre", ("mercadolibre", "mercadolivre"), ("mercadolibre.cl", "mercadolibre.com", "mercadolibre.com.ar", "mercadolibre.com.mx", "mercadolibre.com.co", "mercadolibre.com.pe", "mercadolibre.com.uy", "mercadolibre.com.ec", "mercadolivre.com.br", "meli.la",)),
     ("mercadopago", ("mercadopago",), ("mercadopago.cl", "mercadopago.com", "mercadopago.com.ar", "mercadopago.com.mx", "mercadopago.com.co", "mercadopago.com.pe", "mercadopago.com.br",)),
     # Tecnología, redes y entretenimiento
     ("google", ("google",), ("google.com", "google.cl", "googleusercontent.com", "gstatic.com", "google.com.ar", "google.com.mx", "google.co.uk", "google.es",)),
@@ -71,9 +71,9 @@ BRAND_CATALOG = (
 )
 
 _LEET = str.maketrans({"0": "o", "1": "l", "3": "e", "5": "s", "7": "t"})
-# Coincidencias cortas o palabras comunes: solo exactas. Las coincidencias
-# exactas también pueden ser legítimas (p. ej. Paris, Apple, Steam).
-_EXACT_ONLY = frozenset({"apple", "steam", "paris", "lider", "jumbo", "claro", "outlook", "entel", "amazon", "google"})
+# No aplicar distancia de edición a nombres ambiguos. Coincidencias exactas
+# o sustituciones visuales también pueden ser legítimas.
+_EXACT_ONLY = frozenset({"apple", "steam", "paris", "lider", "jumbo", "claro", "outlook", "entel"})
 _CONTEXT = ("login", "secure", "verify", "account", "support", "signin", "verificar", "cuenta", "acceso", "ayuda", "soporte", "seguridad", "pago")
 
 @dataclass(frozen=True)
