@@ -729,3 +729,25 @@ No se ha confirmado el cierre de 80 ni la renovación automática.
 La defensa del 17-12-2026 requiere verificar la IP y renovar o emitir
 un certificado vigente previamente; mantener demo local alternativa.
 Pendientes: prueba API/navegador, copia externa, riesgos y cierre.
+
+### Verificación web y respaldo externo (04-12-2026)
+
+Captura del historial de navegador aportada por el desarrollador:
+Amazon 0 BAJO, imitación ficticia SoloTodo 37 MEDIO e imitación
+ficticia ChileAtiende 27 MEDIO. Coinciden con los resultados directos
+del motor. No se confirma explícitamente recarga F5 ni se explica
+la discrepancia preliminar de 33 puntos; no usar esos valores.
+SCP desde Windows: copia del respaldo SQLite del 02-12-2026, 20 KiB,
+en directorio privado fuera del repositorio. SHA256 calculado en
+EC2 y Windows coincide (diferencia de mayúsculas sin significado).
+La restauración aislada fue comprobada anteriormente. Este respaldo
+no incluye los análisis posteriores a su creación. No incluir
+archivos SQLite, claves, rutas privadas ni datos de sesión en Git.
+
+### Candidato de entrega 0.6.0
+
+Actualizados los metadatos de versión FastAPI, health, prueba API,
+package.json y las dos entradas raíz del lockfile; no se cambian
+dependencias ni reglas de detección. Pendiente repetir suite,
+builds, auditoría de las imágenes finales y health 0.6.0.
+El cierre y las limitaciones se resumen en entrega-v0.6.md.
