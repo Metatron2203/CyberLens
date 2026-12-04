@@ -1,6 +1,6 @@
-# Infraestructura FUTURA OPCIONAL. CyberLens V0.2.1 NO usa Docker ni PostgreSQL.
-# Para habilitarla, define POSTGRES_PASSWORD en el entorno y ejecuta:
-#   docker compose --profile future-postgres up -d
+# Referencia histórica: propuesta de PostgreSQL de V0.2.1.
+# No forma parte del despliegue V0.6. El backend actual solo admite SQLite.
+# Se conserva fuera de los nombres Compose autodetectados.
 services:
   db:
     profiles: ["future-postgres"]

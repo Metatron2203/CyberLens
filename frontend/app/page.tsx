@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 
 type Indicator = {
   name: string;
@@ -32,7 +33,8 @@ type HistoryItem = Result & {
   created_at: string;
 };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+// "/" en el build Docker usa el mismo origen del navegador, vía Nginx.
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
 
 function levelLabel(level: string) {
   if (level === "high") return "ALTO";
@@ -68,7 +70,7 @@ export default function Home() {
       const data: HistoryItem[] = await response.json();
       setHistory(data);
     } catch {
-      setHistoryError("El historial no está disponible. Comprueba que la API esté ejecutándose.");
+      setHistoryError("No pudimos cargar tu historial. Intenta actualizarlo en unos momentos.");
     } finally {
       setHistoryLoading(false);
     }
@@ -123,7 +125,7 @@ export default function Home() {
       setHistory([]);
       setHistoryError("");
     } catch {
-      setHistoryError("No se pudo borrar el historial. Comprueba la conexión con la API.");
+      setHistoryError("No pudimos borrar tu historial. Comprueba tu conexión e inténtalo nuevamente.");
     }
   }
 
@@ -135,13 +137,23 @@ export default function Home() {
             <p className="mb-2 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
               Detección de phishing
             </p>
-            <h1 className="text-5xl font-black tracking-tight md:text-6xl">CyberLens</h1>
+            <h1 className="flex items-center gap-3 text-4xl font-black tracking-tight sm:text-5xl md:text-6xl">
+              <Image
+                src="/cyberlens-mark.svg"
+                alt=""
+                width={80}
+                height={80}
+                unoptimized
+                className="h-12 w-12 shrink-0 sm:h-16 sm:w-16 md:h-20 md:w-20"
+              />
+              <span>CyberLens</span>
+            </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-400 md:text-lg">
               Analiza la estructura de una URL, calcula un puntaje de riesgo y explica qué señales
               podrían relacionarse con un intento de phishing.
             </p>
           </div>
-          <span className="version-badge">V0.5 · heurística + redirecciones + ML experimental</span>
+          <span className="version-badge shrink-0">Motor para tu protección</span>
         </header>
 
         <section className="panel p-5 md:p-6">
@@ -250,7 +262,7 @@ export default function Home() {
                 </div>
               </div>
             ) : (
-              <p className="mt-3 text-sm leading-6 text-slate-400">{result.ml?.message || "Modelo ML no disponible. El análisis heurístico sigue funcionando normalmente."} Ejecuta el entrenamiento local indicado en el README.</p>
+              <p className="mt-3 text-sm leading-6 text-slate-400">El análisis complementario experimental no está disponible. Puedes consultar las señales y el nivel de riesgo orientativo del análisis principal.</p>
             )}
             {mlStatus?.trained && <p className="mt-2 text-xs text-slate-500">Modelo activo: {mlStatus.model}</p>}
           </section>
@@ -259,7 +271,7 @@ export default function Home() {
         <section className="mt-7 panel p-6">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">SQLite</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Tu actividad</p>
               <h2 className="mt-1 text-2xl font-bold">Historial reciente</h2>
             </div>
             <div className="flex items-center gap-4">
@@ -273,7 +285,7 @@ export default function Home() {
           </div>
 
           {historyError && <p role="alert" className="mt-4 text-sm text-rose-300">{historyError}</p>}
-          <p className="mt-2 text-xs text-slate-500">Historial vinculado a este navegador. Los resultados ML anteriores pueden estar ausentes si fueron analizados antes de entrenar.</p>
+          <p className="mt-2 text-xs text-slate-500">Consulta los enlaces que has analizado en este navegador durante los últimos 30 días. Puedes borrar tu historial cuando quieras.</p>
           {historyLoading && history.length === 0 ? (
             <p className="mt-5 text-sm text-slate-500">Cargando historial...</p>
           ) : history.length === 0 ? (
@@ -316,7 +328,8 @@ export default function Home() {
         </section>
 
         <footer className="mt-10 text-center text-xs leading-5 text-slate-600">
-          CyberLens V0.5 — Heurísticas, redirecciones y ML experimental: «BAJO» no significa «SEGURO».
+          <p className="font-medium text-slate-400">CyberLens — Tu guía para analizar enlaces y navegar con mayor seguridad.</p>
+          <p className="mt-2 text-slate-400">Antes de abrir un enlace, verifica el dominio y evita compartir contraseñas o datos personales si tienes dudas. Un riesgo bajo no garantiza que el sitio sea seguro.</p>
         </footer>
       </div>
     </main>

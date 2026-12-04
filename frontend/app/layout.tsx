@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "CyberLens",
-  description: "Análisis de indicadores asociados al phishing",
+  description: "Tu guía para analizar enlaces y reconocer señales de phishing.",
+  icons: { icon: { url: "/cyberlens-mark.svg", type: "image/svg+xml" } },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
