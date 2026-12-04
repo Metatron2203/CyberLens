@@ -1,18 +1,18 @@
-# CyberLens V0.6.0 — prototipo académico de análisis de URLs
+# CyberLens
 
 **Proyecto de título, Ingeniería en Informática.** Evalúa características estructurales de una URL para advertir sobre señales asociadas al phishing **sin visitar la dirección**. Conserva el análisis heurístico, el historial aislado por navegador y el módulo ML opcional de V0.3. En V0.4 incorpora señales explicativas sobre URLs anidadas en parámetros de redirección.
 
 > **ADVERTENCIA:** BAJO no significa SEGURO. Los indicadores son heurísticos y la probabilidad ML es una estimación **no calibrada** que requiere validación sobre datos representativos. CyberLens no certifica sitios, no analiza su contenido, no sigue redirecciones y no está listo para una operación comercial o de seguridad empresarial.
 
-## Entrega V0.6.0 (candidato)
+## Entrega final del proyecto
 
 - Catálogo operativo de 54 marcas y 115 dominios de referencia; similitud de una edición acotada, sustituciones visuales y términos sensibles en español.
-- 114/114 pruebas aprobadas en Windows antes del ajuste final de numeración.
+- 114/114 pruebas aprobadas en Windows, incluida la comprobación de la numeración técnica final.
 - Docker Compose, Nginx, SQLite persistente y despliegue académico restringido en EC2 con HTTPS. Se comprobó la reemisión de certificado tras cambio de IP y el respaldo externo con SHA256 coincidente.
 - Motor heurístico operativo; ML experimental no promovido al despliegue.
-- La versión final requiere repetir las comprobaciones de la puerta de entrega; no afirmar seguridad ni eficacia absoluta.
+- Despliegue final comprobado en EC2. Las verificaciones de cierre y los riesgos residuales están registrados en el expediente de entrega; no se afirma seguridad ni eficacia absoluta.
 
-**[Expediente de entrega y riesgos residuales](docs/entrega-v0.6.md)** · [Registro de despliegue](docs/deployment-v0.6.md) · [Investigación ML](docs/ml-evaluation-v0.5.md)
+**[Expediente de entrega y riesgos residuales](docs/entrega-final.md)** · [Registro de despliegue](docs/deployment-v0.6.md) · [Investigación ML](docs/ml-evaluation-v0.5.md)
 
 ### Demo local con Docker
 
