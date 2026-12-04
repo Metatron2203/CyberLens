@@ -1,4 +1,6 @@
-# V0.6 — contenedores locales (6A / 6B)
+# CyberLens V0.6 — integración, despliegue y presentación visual
+
+Registro cronológico de la etapa V0.6, desde los contenedores locales hasta EC2 y la identidad visual. Los apartados iniciales describen el estado histórico de cada avance, no la situación actual. El resultado consolidado está en la [entrega final de CyberLens](entrega-final.md).
 
 Partimos de main V0.5.0 (84e8851). Docker Desktop 4.100.1,
 Engine 29.9.3 y hello-world funcionales según el registro local.
@@ -750,7 +752,7 @@ Actualizados los metadatos de versión FastAPI, health, prueba API,
 package.json y las dos entradas raíz del lockfile; no se cambian
 dependencias ni reglas de detección. Pendiente repetir suite,
 builds, auditoría de las imágenes finales y health 0.6.0.
-El cierre y las limitaciones se resumen en entrega-v0.6.md.
+El cierre y las limitaciones se resumen en entrega-final.md.
 
 ### Regresión de versión 0.6.0 (04-12-2026)
 
