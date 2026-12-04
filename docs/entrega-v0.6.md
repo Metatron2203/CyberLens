@@ -22,7 +22,7 @@ en español complementan las señales estructurales. Umbrales:
 
 | Comprobación | Resultado registrado |
 |---|---|
-| Regresión Windows (834fbbe) | 114/114 en 4,561 s; sin fallos ni omisiones |
+| Regresión Windows (19beba5, 04-12-2026) | 114/114 en 7,623 s; sin fallos ni omisiones; versión API 0.6.0 comprobada por test |
 | Catálogo | 10 métodos de prueba aprobados |
 | Seis imitaciones sintéticas reproducidas en EC2 | 1/6 a 6/6 sobre umbral 25; media 8,50 a 35,33 |
 | Ocho portadas del catálogo y example.org | 9/9 con 0 puntos |
@@ -96,7 +96,8 @@ del proyecto. No se presume aprobación del profesor o de la institución.
 - [x] Evidencias funcionales, catálogo y regresión del código candidato.
 - [x] Recuperación TLS tras cambio de IP y respaldo externo verificado.
 - [ ] Confirmar recarga del navegador y cierre del puerto 80.
-- [ ] Repetir 114 pruebas con versión 0.6.0; build y auditoría finales.
+- [x] Repetir 114 pruebas con versión 0.6.0 (19beba5).
+- [ ] Build y auditoría de imágenes finales.
 - [ ] Confirmar health 0.6.0 y resultados web en las imágenes finales.
 - [ ] Revisar y aceptar alcance académico restringido y riesgos residuales.
 - [ ] Integrar y etiquetar versión final.
