@@ -751,3 +751,13 @@ package.json y las dos entradas raíz del lockfile; no se cambian
 dependencias ni reglas de detección. Pendiente repetir suite,
 builds, auditoría de las imágenes finales y health 0.6.0.
 El cierre y las limitaciones se resumen en entrega-v0.6.md.
+
+### Regresión de versión 0.6.0 (04-12-2026)
+
+Registro PowerShell aportado por el desarrollador: actualización
+fast-forward a 19beba5, suite completa de 114 pruebas en 7,623 s,
+OK sin fallos ni omisiones. Test de health con versión 0.6.0
+aprobado. Avisos de deprecación Starlette/httpx y joblib/NumPy
+persisten; no se cambian dependencias por estos avisos. Falta
+reconstruir y escanear imágenes de la versión numerada, comprobar
+servicio HTTPS activo y completar puerta de entrega.
