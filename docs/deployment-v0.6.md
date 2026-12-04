@@ -761,3 +761,21 @@ aprobado. Avisos de deprecación Starlette/httpx y joblib/NumPy
 persisten; no se cambian dependencias por estos avisos. Falta
 reconstruir y escanear imágenes de la versión numerada, comprobar
 servicio HTTPS activo y completar puerta de entrega.
+
+### Build y auditoría de imágenes 0.6.0 (04-12-2026)
+
+EC2 actualizada a 278b25a; imágenes anteriores etiquetadas pre-v060.
+Build 32/32 en 59,1 s, npm ci, Next.js build y prueba de importación
+del backend correctos. Exportaciones backend-v060.tar y frontend-v060.tar.
+Trivy 0.76.2 actualizó su base de vulnerabilidades. Backend Debian 13.8:
+53 HIGH, 0 CRITICAL, 0 HIGH/CRITICAL Python. Frontend Debian 12.15:
+24 HIGH, 1 CRITICAL, 0 HIGH/CRITICAL Node. Hallazgo crítico
+CVE-2023-45853 (zlib1g), will_not_fix, sin versión corregida indicada.
+No se reescaneó Nginx en este registro (último resultado conocido 0).
+Suma de backend/frontend 78 frente a 86 anterior y 107 inicial
+incluyendo Nginx; recuento por paquete/CVE, bases de vulnerabilidades
+de fechas distintas, no atribuir toda la diferencia a parches.
+Las etapas de actualización de paquetes del sistema usaron caché.
+No acredita ausencia de vulnerabilidades ni aptitud para producción.
+Pendiente desplegar imágenes ya auditadas, verificar identidad,
+versión API, resultados web, recarga y restricciones de entrada.
