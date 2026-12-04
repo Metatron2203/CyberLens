@@ -33,6 +33,7 @@ en español complementan las señales estructurales. Umbrales:
 | Escaneo final 04-12-2026 | Backend 53 HIGH, frontend 24 HIGH y 1 CRITICAL; 0 HIGH/CRITICAL en paquetes Python/Node escaneados. Nginx conserva su resultado anterior de 0, no reescaneado en este registro |
 | SQLite | Backup de 20 KiB, restauración aislada e integrity_check correctos; copia externa con SHA256 coincidente |
 | Recuperación HTTPS tras cambio de IP | 04-12-2026; health correcto con validación de certificado |
+| Despliegue 0.6.0 en EC2 | 04-12-2026; backend/frontend healthy, Nginx operativo, health 0.6.0 con TLS validado y los tres IDs activos coinciden con sus etiquetas locales latest |
 
 Las 114 pruebas verifican comportamiento de software, no precisión
 de phishing. Las muestras ficticias y dominios de catálogo son
@@ -99,7 +100,8 @@ del proyecto. No se presume aprobación del profesor o de la institución.
 - [x] Recuperación TLS tras cambio de IP y respaldo externo verificado.
 - [ ] Confirmar recarga del navegador y cierre del puerto 80.
 - [x] Repetir 114 pruebas con versión 0.6.0 (19beba5).
-- [x] Build y auditoría final de backend/frontend (278b25a); Nginx sin cambios, pendiente verificar identidad de imagen activa.
-- [ ] Confirmar health 0.6.0 y resultados web en las imágenes finales.
+- [x] Build y auditoría final de backend/frontend (278b25a); Nginx sin cambios. Identidad de las tres imágenes activas verificada contra etiquetas locales latest.
+- [x] Confirmar health 0.6.0 vía HTTPS y servicios operativos.
+- [ ] Confirmar análisis web con imágenes finales y persistencia tras recarga.
 - [ ] Revisar y aceptar alcance académico restringido y riesgos residuales.
 - [ ] Integrar y etiquetar versión final.
