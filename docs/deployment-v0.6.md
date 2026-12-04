@@ -779,3 +779,19 @@ Las etapas de actualización de paquetes del sistema usaron caché.
 No acredita ausencia de vulnerabilidades ni aptitud para producción.
 Pendiente desplegar imágenes ya auditadas, verificar identidad,
 versión API, resultados web, recarga y restricciones de entrada.
+
+### Despliegue de versión 0.6.0 (04-12-2026)
+
+El desarrollador ejecutó Compose HTTPS sin reconstrucción ni pull,
+con espera de servicios (7,2 s). Backend/frontend healthy; Nginx
+activo, configuración válida y reload correcto. Health HTTPS con
+--resolve a loopback y verificación TLS habilitada devolvió status
+ok, service cyberlens-api, version 0.6.0. Los IDs de imagen de los
+tres contenedores coincidieron con sus respectivas etiquetas latest
+locales (backend, frontend, nginx: OK). No se compararon hashes
+independientes de los archivos tar en este paso. No se publican
+puertos de backend ni frontend en el host; sólo TCP 443 por Nginx
+según compose ps. Esto no verifica las reglas efectivas de AWS.
+Pendiente confirmar análisis y recarga web en la versión final,
+cierre de la regla temporal 80, acceso restringido y aceptación
+de riesgos residuales antes de integración y etiquetado.
