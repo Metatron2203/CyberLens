@@ -29,7 +29,8 @@ en español complementan las señales estructurales. Umbrales:
 | Concordancia navegador/motor | 0, 37 y 27 puntos en tres casos |
 | Rate limit de prueba anterior | 15 HTTP 200, 15 HTTP 429, sin 5xx |
 | Trivy de imágenes candidatas | 86 hallazgos HIGH/CRITICAL frente a 107 iniciales; 19,63 % menos |
-| Backend corregido y reescaneado | 53 HIGH Debian, 0 CRITICAL, 0 HIGH/CRITICAL Python detectados |
+| Build final EC2 (278b25a) | 32/32 etapas, 59,1 s; backend y frontend construidos |
+| Escaneo final 04-12-2026 | Backend 53 HIGH, frontend 24 HIGH y 1 CRITICAL; 0 HIGH/CRITICAL en paquetes Python/Node escaneados. Nginx conserva su resultado anterior de 0, no reescaneado en este registro |
 | SQLite | Backup de 20 KiB, restauración aislada e integrity_check correctos; copia externa con SHA256 coincidente |
 | Recuperación HTTPS tras cambio de IP | 04-12-2026; health correcto con validación de certificado |
 
@@ -37,6 +38,7 @@ Las 114 pruebas verifican comportamiento de software, no precisión
 de phishing. Las muestras ficticias y dominios de catálogo son
 regresión de casos conocidos, no evaluación estadística independiente.
 La comparación de Trivy suma hallazgos por paquete/CVE, no CVE únicas.
+El último recuento de backend/frontend es 78 (77 HIGH, 1 CRITICAL), frente a 86 en el registro anterior. Trivy actualizó su base durante el escaneo; no atribuir toda la diferencia a remediación. El hallazgo crítico sigue siendo CVE-2023-45853 en zlib1g, marcado will_not_fix y sin versión corregida indicada. No se presume ausencia de explotabilidad.
 Ver [registro técnico](deployment-v0.6.md) para detalles y fechas.
 
 ## Investigación ML
@@ -54,7 +56,7 @@ de eficacia de versiones anteriores. Ver [investigación](ml-evaluation-v0.5.md)
 |---|---|---|
 | Falsos negativos y positivos | Indicadores explicables; BAJO no garantiza seguridad | Evaluación independiente del nuevo heurístico; no usar para bloqueo automático |
 | Catálogo parcial y cambios de dominios | Referencias versionadas; comparación por límite DNS | Revisar titularidad, dominios alternativos y mantenimiento |
-| CVE de imágenes | Parches aplicados; usuarios no root en frontend/backend; no-new-privileges; acceso restringido | 53 HIGH backend, 32 HIGH y 1 CRITICAL frontend en últimos escaneos; Nginx 0 HIGH/CRITICAL detectados. Revisar aplicabilidad y parches; no ocultar hallazgos |
+| CVE de imágenes | Parches aplicados; usuarios no root en frontend/backend; no-new-privileges; acceso restringido | 53 HIGH backend, 24 HIGH y 1 CRITICAL frontend (04-12); Nginx 0 HIGH/CRITICAL en auditoría anterior. Revisar aplicabilidad y parches; no ocultar hallazgos |
 | Disponibilidad de AWS Academy e IP dinámica | Recuperación SSH, procedimiento de reemisión TLS, respaldo externo | No prometer disponibilidad continua; comprobar lab/IP antes de defensa |
 | Certificado de corta duración | Emisión y reemisión comprobadas | Vence 10-12-2026 19:02:55 UTC; renovación manual o reemisión para defensa |
 | Privacidad e historial | Rutas y parámetros omitidos; sesión aislada; retención configurada | No introducir URLs con secretos; conservar respaldo privado; no equivale a autenticación empresarial |
@@ -97,7 +99,7 @@ del proyecto. No se presume aprobación del profesor o de la institución.
 - [x] Recuperación TLS tras cambio de IP y respaldo externo verificado.
 - [ ] Confirmar recarga del navegador y cierre del puerto 80.
 - [x] Repetir 114 pruebas con versión 0.6.0 (19beba5).
-- [ ] Build y auditoría de imágenes finales.
+- [x] Build y auditoría final de backend/frontend (278b25a); Nginx sin cambios, pendiente verificar identidad de imagen activa.
 - [ ] Confirmar health 0.6.0 y resultados web en las imágenes finales.
 - [ ] Revisar y aceptar alcance académico restringido y riesgos residuales.
 - [ ] Integrar y etiquetar versión final.
