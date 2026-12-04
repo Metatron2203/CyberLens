@@ -1,10 +1,31 @@
-# CyberLens V0.5 — heurísticas, redirecciones y ML experimental
+# CyberLens V0.6.0 — prototipo académico de análisis de URLs
 
 **Proyecto de título, Ingeniería en Informática.** Evalúa características estructurales de una URL para advertir sobre señales asociadas al phishing **sin visitar la dirección**. Conserva el análisis heurístico, el historial aislado por navegador y el módulo ML opcional de V0.3. En V0.4 incorpora señales explicativas sobre URLs anidadas en parámetros de redirección.
 
 > **ADVERTENCIA:** BAJO no significa SEGURO. Los indicadores son heurísticos y la probabilidad ML es una estimación **no calibrada** que requiere validación sobre datos representativos. CyberLens no certifica sitios, no analiza su contenido, no sigue redirecciones y no está listo para una operación comercial o de seguridad empresarial.
 
-## Resumen de la V0.4
+## Entrega V0.6.0 (candidato)
+
+- Catálogo operativo de 54 marcas y 115 dominios de referencia; similitud de una edición acotada, sustituciones visuales y términos sensibles en español.
+- 114/114 pruebas aprobadas en Windows antes del ajuste final de numeración.
+- Docker Compose, Nginx, SQLite persistente y despliegue académico restringido en EC2 con HTTPS. Se comprobó la reemisión de certificado tras cambio de IP y el respaldo externo con SHA256 coincidente.
+- Motor heurístico operativo; ML experimental no promovido al despliegue.
+- La versión final requiere repetir las comprobaciones de la puerta de entrega; no afirmar seguridad ni eficacia absoluta.
+
+**[Expediente de entrega y riesgos residuales](docs/entrega-v0.6.md)** · [Registro de despliegue](docs/deployment-v0.6.md) · [Investigación ML](docs/ml-evaluation-v0.5.md)
+
+### Demo local con Docker
+
+Desde la raíz del repositorio, con Docker Desktop activo:
+
+```bash
+docker compose up -d --build --wait
+```
+
+Abrir http://localhost:8080 y comprobar http://localhost:8080/health.
+El modo local HTTP no equivale al despliegue HTTPS. No usar `docker compose down -v` si se quiere conservar el historial. Para EC2 consultar el registro de despliegue y mantener acceso restringido.
+
+## Historial técnico: resumen de la V0.4
 
 - Backend: Python 3.11+, FastAPI, Pydantic, SQLAlchemy y SQLite.
 - Redirecciones: inspección **solo de texto** de parámetros frecuentes (`next`, `redirect`, `target`, etc.) para reconocer URLs HTTP(S) anidadas y destinos fuera del host original. **No se siguen enlaces ni se hace DNS/HTTP**. Se muestran dos indicadores informativos de **+0 puntos**: `URL anidada en parámetro` y `Destino en otro host`. Un destino externo puede ser legítimo; estas señales no certifican phishing.
@@ -99,9 +120,9 @@ https://redirector.example.org/r?next=https%3A%2F%2Fotra.example.net%2Flogin
 
 En V0.4 el motor heurístico muestra `URL anidada en parámetro` y `Destino en otro host` como indicadores informativos **sin puntos adicionales**. Con el ejemplo ficticio anterior se espera **7/100, BAJO** por el término `login`; **BAJO no garantiza seguridad**. El extractor ML también marca características de redirección, pero sin un modelo entrenado no ofrece una predicción ML. Se inspecciona el texto, **no** se verifica un salto de redirección real. Rechazar una cadena pegada de Reddit con Markdown, espacios o `http\://` es **correcto**; esa prueba evalúa el validador, no la detección real de phishing. La cadena reportada en el caso Reddit no debe abrirse en tu navegador.
 
-## V0.5: investigación ML completada, integración pendiente
+## V0.5: investigación ML completada e integrada
 
-La rama `feature/ml-dataset-audit-v0.5` introduce un reporte agregado de calidad
+La rama histórica `feature/ml-dataset-audit-v0.5` introdujo un reporte agregado de calidad
 de datos (recuentos de entradas, muestras aceptadas y excluidas, grupos de dominio,
 balance de clases y advertencias de procedencia). No incluye ni publica las URLs
 de entrenamiento. El resultado se incorpora a `cyberlens_ml.metrics.json` como
@@ -122,11 +143,10 @@ Ningún modelo cumple todas las metas experimentales. El consenso deja
 
 Se conserva el código de investigación y los resultados locales, sin
 promover los modelos ni integrar el consenso en la API. Para el despliegue
-público previsto, no copiar datos ni modelos locales: usar el modo
+académico restringido, no copiar datos ni modelos locales: usar el modo
 heurístico educativo, con advertencias claras. Instalación limpia y build
 confirmados en Windows con Next.js 15.5.29 y PostCSS 8.5.23; npm audit
-reportó 0 vulnerabilidades. Pendiente verificación de las etiquetas de
-versión 0.5.0 y fusión del PR #2.
+reportó 0 vulnerabilidades. La versión 0.5.0 se verificó y el PR #2 se fusionó.
 
 ### Inspeccionar la incertidumbre del primer entrenamiento sin repetir descargas
 
