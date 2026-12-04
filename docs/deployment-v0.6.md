@@ -711,3 +711,21 @@ las seis imitaciones son regresiones y las referencias forman parte
 del catálogo. Pendiente comprobar API y persistencia en navegador,
 casos nuevos fuera de los usados en desarrollo, copia externa,
 continuidad TLS, riesgos residuales y cierre de versión.
+
+### Recuperación de servicio tras cambio de IP (04-12-2026)
+
+Tras reiniciar el laboratorio, la instancia conservó su clave SSH y
+dirección privada, pero cambió la dirección IPv4 pública. El primer
+intento de sustituir el certificado IP falló por timeout HTTP-01.
+El desarrollador levantó un servidor temporal de prueba y lo detuvo.
+El segundo intento de Certbot standalone, perfil shortlived y mismo
+nombre de certificado cyberlens-ip, fue exitoso. OpenSSL confirmó SAN
+para la nueva IP y vigencia hasta 10-12-2026 19:02:55 UTC.
+Compose HTTPS arrancó los tres servicios; nginx -t y reload correctos.
+curl con --resolve y validación TLS habilitada devolvió status ok,
+API 0.5.0. No se publican direcciones IP ni claves en el repositorio.
+Cerrar puerto 80 tras validación, conservar SSH/443 restringidos.
+No se ha confirmado el cierre de 80 ni la renovación automática.
+La defensa del 17-12-2026 requiere verificar la IP y renovar o emitir
+un certificado vigente previamente; mantener demo local alternativa.
+Pendientes: prueba API/navegador, copia externa, riesgos y cierre.
