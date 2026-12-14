@@ -1,0 +1,13 @@
+[Unit]
+Description=CyberLens fixed Compose status export
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker ps -a --filter label=com.docker.compose.project=cyberlens --format "{{.Names}}|{{.State}}|{{.Status}}"
+StandardOutput=truncate:/run/cyberlens-docker
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+TimeoutStartSec=8

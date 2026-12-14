@@ -1,0 +1,48 @@
+.center {color:#e2e8f0;line-height:1.55;font-size:.94rem;min-height:100svh}
+.center a,.center small {color:#67e8f9;overflow-wrap:anywhere}
+.center small {font-size:.76rem;letter-spacing:.075em;font-weight:700}
+.center h1 {font-size:clamp(1.7rem,4vw,2.45rem);letter-spacing:-.04em;font-weight:700}
+.center h2 {font-size:1.08rem;font-weight:600;margin:.75rem 0}
+.center p {color:#abbdd1;margin:.6rem 0 1rem}
+.center .panel,.center .scroll {padding:1.3rem;margin:1rem 0;overflow-wrap:anywhere}
+.center button,.center input,.center select {border:1px solid #30405a;padding:.7rem 1rem;border-radius:.7rem;background:#101d31;color:#f1f5f9}
+.center button {cursor:pointer;text-align:left;font-weight:600}
+.center button:hover,.center [aria-current],.center button:focus-visible {background:#10374a;color:#a5f3fc;border-color:#22d3ee}
+.center button:disabled {opacity:.55}
+.center form button {background:#67e8f9;color:#082f49}
+.center label,.center input {display:block;width:100%;margin:.45rem 0 1rem}
+.center select {margin:0 1rem 1rem 0;max-width:100%}
+.center [role=alert] {color:#fda4af}
+.center.login {display:grid;place-items:center;padding:1rem;background:radial-gradient(ellipse at top,#0c33494d,transparent 65%)}
+.center.login form {width:min(100%,28rem);padding:clamp(1.3rem,4vw,2.2rem)}
+.center.login button {width:100%;text-align:center}
+.center.login h1 {font-size:1.65rem;margin-top:2rem}
+.center.shell {display:grid;grid-template-columns:15rem minmax(0,1fr)}
+.center aside {padding:1.4rem;background:#090f1de6;border-right:1px solid #1e293b;position:sticky;top:0;height:100svh;overflow:auto}
+.center aside a,.center.login form>a:first-child {font-size:1.4rem;font-weight:700;letter-spacing:-.04em}
+.center nav {display:grid;gap:.18rem;margin:1.5rem 0}
+.center nav button {border-color:transparent;background:transparent;padding:.55rem .7rem;color:#aabbd1}
+.center nav button[aria-current] {background:#102f41;color:#67e8f9}
+.center section {width:100%;max-width:85rem;padding:clamp(1rem,4vw,3.8rem);margin:0 auto;min-width:0}
+.center .tiles {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.85rem;margin:1rem 0}
+.center .tiles .panel {margin:0}
+.center strong {display:block;font-size:1.45rem;letter-spacing:-.03em;margin-top:.6rem}
+.center .bar {display:grid;align-items:center;grid-template-columns:6rem auto 3rem;gap:1rem;margin:1rem 0}
+.center .bar div,.center i {background:#24334a;height:.65rem;border-radius:1rem;display:block}
+.center .low i {background:#2dd4bf}
+.center .medium i {background:#fbbf24}
+.center .high i {background:#fb7185}
+.center .other i {background:#94a3b8}
+.center .scroll {overflow:auto;background:#0b1323;border:1px solid #203047;border-radius:1rem;max-height:65vh;padding:0}
+.center table {text-align:left;width:100%;min-width:32rem}
+.center th,.center td {border-bottom:1px solid #203047;padding:.85rem 1rem;vertical-align:top;overflow-wrap:normal}
+.center th {position:sticky;top:0;background:#132238;color:#a5f3fc}
+.center .flow {display:grid;gap:.6rem;text-align:center}
+.center .flow b {display:block;border:1px solid #155e75;border-radius:.75rem;padding:1rem;background:#08334466}
+@media(max-width:850px){
+ .center.shell {display:block}
+ .center aside {height:auto;position:static;padding:1rem}
+ .center aside form {float:right;margin-top:-.3rem}
+ .center nav {display:flex;overflow:auto;white-space:nowrap;margin:.7rem 0}
+ .center section {clear:both}
+}

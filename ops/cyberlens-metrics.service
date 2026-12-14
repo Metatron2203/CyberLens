@@ -1,0 +1,19 @@
+[Unit]
+Description=CyberLens restricted metrics
+Wants=cyberlens-docker.service
+After=cyberlens-docker.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+RuntimeDirectory=cyberlens
+RuntimeDirectoryPreserve=yes
+ExecStart=/usr/bin/python3 -I /opt/cyberlens-metrics/collect.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+InaccessiblePaths=-/run/docker.sock -/etc/letsencrypt
+TimeoutStartSec=20

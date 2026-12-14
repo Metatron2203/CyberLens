@@ -1,0 +1,118 @@
+{
+  "goals": [
+    "Desarrollar y validar una plataforma web de análisis explicable de URLs, mediante la integración de técnicas heurísticas, Machine Learning y controles de seguridad, para apoyar a usuarios no especialistas en la identificación preventiva de indicadores asociados al phishing y mejorar la comprensión de los factores de riesgo presentes en un enlace.",
+    "Analizar la problemática del phishing y levantar los requerimientos funcionales, no funcionales, de seguridad y de usabilidad que delimitarán el MVP de CyberLens.",
+    "Diseñar la arquitectura de software, el modelo de datos y el flujo seguro de procesamiento de URLs, definiendo interfaces entre frontend, API, motor de análisis y persistencia.",
+    "Desarrollar un motor heurístico capaz de extraer características de una URL, asignar un puntaje de riesgo y explicar las señales detectadas mediante una interfaz web responsive.",
+    "Construir un conjunto de datos reproducible y entrenar al menos dos modelos supervisados para clasificación de URLs, comparándolos mediante precision, recall, F1-score y matriz de confusión.",
+    "Implementar controles de seguridad para la validación de entradas, protección de secretos, limitación de solicitudes y mitigación de SSRF antes de habilitar cualquier consulta remota.",
+    "Validar la solución mediante pruebas funcionales, de seguridad, rendimiento y usabilidad, documentando resultados, limitaciones y oportunidades de mejora."
+  ],
+  "rules": [
+    [
+      "Conexión HTTP",
+      12,
+      "La URL no utiliza HTTPS, por lo que el tráfico no tiene cifrado de transporte."
+    ],
+    [
+      "Uso de dirección IP",
+      26,
+      "El destino utiliza una dirección IP en lugar de un nombre de dominio."
+    ],
+    [
+      "Credenciales en la URL",
+      27,
+      "La URL incluye contenido antes del símbolo @, que puede ocultar el destino real."
+    ],
+    [
+      "Dominio internacionalizado (Punycode)",
+      18,
+      "El dominio usa Punycode, que puede ser legítimo o emplearse para suplantación visual."
+    ],
+    [
+      "Exceso de subdominios",
+      12,
+      "El dominio contiene muchos niveles y dificulta identificar el dominio principal."
+    ],
+    [
+      "Muchos guiones en el dominio",
+      8,
+      "El nombre del servidor contiene varios guiones."
+    ],
+    [
+      "Acortador de URL",
+      12,
+      "La URL usa un acortador y no muestra el destino final."
+    ],
+    [
+      "Puerto no estándar",
+      8,
+      "La URL utiliza un puerto distinto de los habituales 80/443."
+    ],
+    [
+      "URL muy extensa",
+      14,
+      "La URL supera los 180 caracteres."
+    ],
+    [
+      "Ruta profunda",
+      6,
+      "La URL contiene muchas secciones de ruta."
+    ],
+    [
+      "Muchos parámetros",
+      6,
+      "La URL contiene una cantidad elevada de parámetros."
+    ],
+    [
+      "Contenido codificado",
+      8,
+      "La URL contiene varias secuencias porcentualmente codificadas."
+    ],
+    [
+      "Términos sensibles en el dominio",
+      14,
+      "El dominio contiene términos asociados a acceso, pagos o verificación."
+    ],
+    [
+      "URL anidada en parámetro",
+      0,
+      "Un parámetro habitual de redirección contiene otra URL HTTP/HTTPS. No se ha visitado el destino."
+    ],
+    [
+      "Destino en otro host",
+      0,
+      "La URL anidada apunta fuera del host inicial y sus subdominios. Esto también puede ocurrir en sitios legítimos."
+    ],
+    [
+      "Caracteres inusuales en el dominio",
+      12,
+      "El nombre del servidor contiene caracteres fuera del conjunto habitual."
+    ],
+    [
+      "Múltiples subdominios",
+      7,
+      "El dominio contiene varios niveles; revisa cuidadosamente el dominio principal."
+    ],
+    [
+      "URL extensa",
+      7,
+      "La URL supera los 100 caracteres."
+    ],
+    [
+      "Términos sensibles en la URL",
+      7,
+      "La ruta o consulta contienen términos asociados a acceso, pagos o verificación."
+    ],
+    [
+      "Posible imitación visual de marca",
+      30,
+      "Un segmento del dominio se parece a una marca del catálogo mediante una variación de caracteres; no demuestra fraude."
+    ],
+    [
+      "Marca conocida fuera de sus dominios habituales",
+      20,
+      "El dominio menciona una marca del catálogo pero no coincide con la lista limitada de dominios habituales; puede ser legítimo."
+    ]
+  ]
+}

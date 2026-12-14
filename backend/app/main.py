@@ -9,18 +9,20 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.routes import router
+from app import administration
 from app.database import prepare_database
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     prepare_database()
+    administration.initialize()
     yield
 
 
 app = FastAPI(
     title="CyberLens API",
-    version="0.6.0",
+    version="0.7.0",
     description="Análisis heurístico y ML experimental (sin visitar las URLs).",
     lifespan=lifespan,
 )
@@ -61,9 +63,10 @@ async def response_security_headers(request, call_next):
     return response
 
 
+app.include_router(administration.router)
 app.include_router(router, prefix="/api")
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "cyberlens-api", "version": "0.6.0"}
+    return {"status": "ok", "service": "cyberlens-api", "version": "0.7.0"}
